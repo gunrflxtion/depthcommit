@@ -1,0 +1,72 @@
+{
+  "chainId": 11155111,
+  "treasury": "0x450f18d104b45e1db98cf9b25cbc947f60660bea",
+  "transactions": {
+    "fixture": {
+      "hash": "0x01fb92d38b5b3347f7280e8f93f8a889a6e90182a02b1b932debf2e01720421f",
+      "nonce": 5,
+      "block": 12258255,
+      "address": "0xb975a29e1acc449e5f703ae162a5dde230f64323"
+    },
+    "executor": {
+      "hash": "0xdd3719b8ab723cf8422448fe801c066d2c088869ac70532626ad4ef059a29e75",
+      "nonce": 6,
+      "block": 12258256,
+      "address": "0xf31c26e6cc00a314337a41bc12febb1efb9eec84"
+    },
+    "configure": {
+      "hash": "0x095ff6cc50b3cff74c0b48ac1c6eb6a3c76218f5d924df4f6f18e7ba57ba4716",
+      "nonce": 7,
+      "block": 12258258
+    },
+    "open": {
+      "hash": "0xcdb5954428792282fcddde2d13097bfe1cccaa75e5a674c962d544cb13405457",
+      "nonce": 8,
+      "block": 12258259
+    },
+    "bid": {
+      "hash": "0xcd0c72fbf7cf176b894673fcf47c3d14bd21546a9551649ef5b4a5f78bb53a95",
+      "nonce": 9,
+      "block": 12258260
+    },
+    "lock": {
+      "hash": "0xf76ff89bc7feba7bb8fcfa79a3c7b51e21f60f751c21455a384f96f734db4ee2",
+      "nonce": 10,
+      "block": 12258269
+    },
+    "bind": {
+      "hash": "0xaab197882081719b4ee7d46b88c75c97c0465a6055fba9a4b22b1c7bb3da0aa9",
+      "nonce": 11,
+      "block": 12258271
+    },
+    "enable": {
+      "hash": "0x3e856ef8bb6e74ea017d4213bc0a26028f7cbbaa58f3a129281fb383ec4f8433",
+      "nonce": 12,
+      "block": 12258272
+    },
+    "permit": {
+      "hash": "0x146fda1a1ec922908c5d56cbc4384dc6d3582655b5a65e3a61526288cee0ccf8",
+      "nonce": 13,
+      "block": 12258273
+    },
+    "swap": {
+      "hash": "0xbc8a51f864c626c5bba6fb011459039a0de3d0fae1dac5a1dde8278b7f2aeb39",
+      "nonce": 14,
+      "block": 12258274
+    },
+    "pause": {
+      "hash": "0x31fa0fcb37feb2ac3ecb18aae95ea494842f66e4afb5fbf1975f391cb6b0983d",
+      "nonce": 15,
+      "block": 12258275
+    }
+  },
+  "fixture": "0xb975a29e1acc449e5f703ae162a5dde230f64323",
+  "executor": "0xf31c26e6cc00a314337a41bc12febb1efb9eec84",
+  "poolId": "0xa675756cdc9770ef09ecabbd501edcba4479860a6ca7b1426e556921de195d2a",
+  "tokenId": "42788",
+  "route": "0xa24a9edadd13de990f8b2c72e258d3750506f53303d2177e31eb3c2ccba835f8",
+  "bidEnd": 1796235588,
+  "auctionId": "1",
+  "amountOut": "999499001000",
+  "oldPermitRejected": true
+}

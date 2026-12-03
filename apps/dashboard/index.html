@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>DepthCommit</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>DepthCommit</h1>
+      <p id="status" role="status">Loading indexer state…</p>
+    </header>
+    <section>
+      <h2>ADVISE</h2>
+      <form id="advice-form">
+        <label>Task <select name="action">
+          <option value="suggestion">Review risks</option>
+          <option value="lookup">Look up indexer status</option>
+          <option value="auction">Review an auction</option>
+        </select></label>
+        <label>Auction ID <input name="id" inputmode="numeric"></label>
+        <div class="actions"><button>Ask for advice</button></div>
+        <output id="advice-result" aria-live="polite"></output>
+      </form>
+    </section>
+    <section>
+      <h2>Route health</h2>
+      <div class="table-wrap">
+        <table><thead><tr><th>Route</th><th>Pool policy</th><th>Version</th><th>Tick</th><th>Liquidity</th><th>Suggested action</th></tr></thead>
+          <tbody id="routes"></tbody></table>
+      </div>
+    </section>
+    <section>
+      <h2>Prepare migration policy</h2>
+      <form id="migration-form">
+        <label>Route ID <input name="route" required></label>
+        <label>Executor address <input name="executor" required></label>
+        <label>Minimum tick <input name="minTick" inputmode="text" required></label>
+        <label>Maximum tick <input name="maxTick" inputmode="text" required></label>
+        <label>Minimum liquidity <input name="minLiquidity" inputmode="numeric" required></label>
+        <div class="actions"><button>Review policy</button></div>
+        <output id="migration-result" aria-live="polite"></output>
+      </form>
+    </section>
+    <section>
+      <h2>Auctions</h2>
+      <div class="table-wrap">
+        <table><thead><tr><th>Auction</th><th>Stage</th><th>Budget (wei)</th><th>Bids</th><th>Selected LP</th><th>Position</th></tr></thead>
+          <tbody id="auctions"></tbody></table>
+      </div>
+      <form id="bid-form">
+        <label>Auction ID <input name="id" inputmode="numeric" required></label>
+        <label>Bidder address <input name="bidder" required></label>
+        <label>Position NFT ID <input name="tokenId" inputmode="numeric" required></label>
+        <label>Estimated cost (wei) <input name="cost" inputmode="numeric" required></label>
+        <label>Margin (basis points) <input name="marginBps" inputmode="numeric" required></label>
+        <label>Maximum bond (wei) <input name="maxBond" inputmode="numeric" required></label>
+        <label>Maximum lock (seconds) <input name="maxLockSeconds" inputmode="numeric" required></label>
+        <div class="actions"><button>Assess LP bid</button></div>
+        <output id="bid-result" aria-live="polite"></output>
+      </form>
+    </section>
+    <section>
+      <h2>Quote benchmark</h2>
+      <form id="benchmark-form">
+        <label>Route <input name="route" required></label>
+        <label>Trader <input name="trader" required></label>
+        <label>Policy version <input name="version" inputmode="numeric" pattern="[0-9]+" required></label>
+        <label>Input amount <input name="amountIn" inputmode="numeric" pattern="[0-9]+" required></label>
+        <label>Minimum output <input name="minOut" inputmode="numeric" pattern="[0-9]+" required></label>
+        <label>Fallback route <input name="fallbackRoute"></label>
+        <label>Fallback version <input name="fallbackVersion" inputmode="numeric" pattern="[0-9]+"></label>
+        <label>Swap transaction <input name="tx"></label>
+        <div class="actions">
+          <button type="button" id="load-swap" disabled>Load latest swap</button>
+          <button type="submit" name="action" value="quote">Simulate quote</button>
+          <button type="submit" name="action" value="routing">Check routing</button>
+          <button type="submit" name="action" value="compare" id="compare" disabled>Compare with receipt</button>
+        </div>
+        <output id="benchmark-result" aria-live="polite"></output>
+      </form>
+    </section>
+    <section>
+      <h2>Notifications</h2>
+      <p id="notification-channels"></p>
+      <form id="webhook-form" hidden>
+        <label>Endpoint URL <input name="url" type="url" placeholder="https://"></label>
+        <label>Signing secret <input name="secret" type="password" autocomplete="new-password"></label>
+        <label>Admin token <input name="token" type="password" autocomplete="off" required></label>
+        <div class="actions"><button value="enable">Save and enable</button><button value="disable">Disable webhook</button></div>
+        <output id="webhook-result" aria-live="polite"></output>
+      </form>
+      <div class="table-wrap">
+        <table><thead><tr><th>Channel</th><th>Event</th><th>Status</th><th>Attempt</th></tr></thead>
+          <tbody id="notifications"></tbody></table>
+      </div>
+    </section>
+    <section>
+      <h2>Audit log</h2>
+      <div class="table-wrap">
+        <table><thead><tr><th>Block</th><th>Event</th><th>Details</th><th>Transaction</th></tr></thead>
+          <tbody id="events"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <button id="chat-toggle" type="button" aria-controls="advice-chat" aria-expanded="false">AI Support</button>
+  <aside id="advice-chat" class="advice-chat" aria-labelledby="chat-title" hidden>
+    <header>
+      <h2 id="chat-title">DepthCommit Support</h2>
+      <button id="chat-close" type="button" aria-label="Close chat">×</button>
+    </header>
+    <div id="chat-history" role="log" aria-live="polite">
+      <p>Ask about auctions, bids, NFT locks, route status, or Telegram alerts.</p>
+    </div>
+    <form id="chat-form">
+      <label>Message <input name="message" maxlength="600" autocomplete="off" required></label>
+      <div class="actions"><button>Send</button></div>
+    </form>
+  </aside>
+</body>
+</html>

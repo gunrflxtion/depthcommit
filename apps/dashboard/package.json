@@ -1,0 +1,5 @@
+{
+  "name": "@depthcommit/dashboard",
+  "private": true,
+  "type": "module"
+}

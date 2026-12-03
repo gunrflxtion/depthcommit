@@ -1,0 +1,7 @@
+/out/
+/cache/
+/.depthcommit/
+
+/.env
+/.env.*
+!/.env.example

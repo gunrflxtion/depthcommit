@@ -1,0 +1,5 @@
+{
+  "name": "@depthcommit/sdk",
+  "private": true,
+  "type": "module"
+}

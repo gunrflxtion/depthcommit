@@ -1,0 +1,34 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+  "startBlock": 12258115,
+  "treasury": "0x450f18d104b45e1db98cf9b25cbc947f60660bea",
+  "stateView": "0xe1dd9c3fa50edb962e442f60dfbc432e24537e4c",
+  "positionManager": "0x429ba70129df741b2ca2a85bc3a2a3328e5c09b4",
+  "demoTokenMetadata": {
+    "0x42b4542da732417f1c1f1d1978a7c58d30caba60": { "name": "Demo Token A", "decimals": 18 },
+    "0xb7d53916b782a4db3cdb972758a9455efcc940f1": { "name": "Demo Token B", "decimals": 18 }
+  },
+  "contracts": {
+    "MigrationRegistry": {
+      "address": "0x1fecff6a685b363ca46e3157d5667e21089ea1c6",
+      "transaction": "0x287aaa31e1e38499282d5755af5c1816d2e99aa214a4f223a0230d3524318788"
+    },
+    "MigrationGuard": {
+      "address": "0xb9424652f67d840ef7942526179815cd34c1e3be",
+      "transaction": "0xe9a073775b76a889e968b73e5dc146d7cc851f23fa3593d6ae8378e9a0fe274d"
+    },
+    "DepthCommitRouter": {
+      "address": "0x887b910eb751dfeb3e3b1983a189ed0f1f96f421",
+      "transaction": "0x322c75e019407a77e4784d1dffed137baf40ec66cc71d7f3eacf9ce9214fce18"
+    },
+    "LiquidityAuction": {
+      "address": "0x2c0291a303221e6664a969c8942413282923b5b2",
+      "transaction": "0x58d4d23368830977e0d181c050221eb44dff836958496aa5e1bc546cfa91a636"
+    },
+    "CommitmentVault": {
+      "address": "0x0d2b2245e30088bc77e625d1258c00bed8614f0a"
+    }
+  }
+}

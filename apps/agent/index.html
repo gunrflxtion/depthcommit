@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DepthCommit Agent</title>
+<script type="module" src="/wallet.js?v=2"></script>
+<style>
+  body { margin: 2rem auto; max-width: 42rem; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; }
+  label { display: flex; justify-content: space-between; gap: 1rem; margin: .6rem 0; }
+  input, select { width: 16rem; max-width: 52%; font: inherit; }
+  button { margin: .5rem .5rem .5rem 0; font: inherit; }
+  [hidden] { display: none !important; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<main>
+  <h1>DepthCommit Agent</h1>
+  <label>Signing method <select id="wallet-method">
+    <option value="browser">Browser wallet</option>
+    <option value="terminal">Terminal wallet (Foundry)</option>
+  </select></label>
+  <button id="connect">Connect Sepolia wallet</button>
+  <label id="terminal-wallet" hidden>Public Sepolia address <input id="terminal-address" autocomplete="off"></label>
+  <form id="plan">
+    <label>Action <select id="operation">
+      <option value="bid">Place a bid</option>
+      <option value="approve">Approve vault</option>
+      <option value="advance">Select winner</option>
+      <option value="activate">Lock position</option>
+      <option value="complete">Settle auction</option>
+      <option value="release">Reclaim NFT</option>
+      <option value="withdraw">Withdraw credit</option>
+    </select></label>
+    <label>Auction ID <input name="id" required inputmode="numeric"></label>
+    <label>Position NFT ID <input name="tokenId" required inputmode="numeric"></label>
+    <fieldset id="bid-fields">
+      <legend>Bid limits</legend>
+      <label>Estimated cost (wei) <input name="cost" required inputmode="numeric"></label>
+      <label>Margin (basis points) <input name="marginBps" required inputmode="numeric"></label>
+      <label>Maximum bond (wei) <input name="maxBond" required inputmode="numeric"></label>
+      <label>Maximum lock (seconds) <input name="maxLockSeconds" required inputmode="numeric"></label>
+    </fieldset>
+    <button id="prepare">Prepare review</button>
+    <button id="auction-status" type="button">Check auction status</button>
+  </form>
+  <section id="review" hidden>
+    <h2>Review transaction</h2>
+    <pre id="summary"></pre>
+    <button id="confirm">Confirm and open wallet</button>
+    <button id="decline">Decline</button>
+  </section>
+  <p id="status" role="status"></p>
+  <section id="terminal-handoff" hidden>
+    <h2>Approved wallet transaction</h2>
+    <p>Review and submit this payload from the listed Sepolia address in your terminal wallet.</p>
+    <pre id="terminal-transaction"></pre>
+  </section>
+</main>
+</html>

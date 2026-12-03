@@ -1,0 +1,19 @@
+{
+  "name": "depthcommit",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node apps/api/server.js",
+    "start:sepolia": "node script/sepolia-dashboard.js",
+    "demo": "node script/demo.js",
+    "worker": "node apps/workers/src/index.js",
+    "mcp": "node apps/mcp/server.js",
+    "agent": "node apps/agent/server.js",
+    "plan-bid": "node apps/workers/src/lp-agent/plan-bid.js",
+    "test": "node --test",
+    "test:sepolia": "bash script/test-sepolia.sh",
+    "verify:sepolia": "node script/verify-sepolia.js",
+    "test:all": "bash script/test-all.sh"
+  }
+}
