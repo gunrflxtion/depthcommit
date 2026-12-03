@@ -60,6 +60,14 @@ Run `npm run demo -- --rollback` to see the primary route paused and a swap sett
 
 Anvil supplies funded local accounts. The demo and Sepolia fork tests run without a wallet, faucet, API key, or `.env` file. For a real Sepolia transaction, use a test wallet you control and fund it with Sepolia ETH.
 
+## Hosted demo
+
+- [AUTHORIZE app](https://depthcommit.my.id/) uses the `operator` login.
+- [MCP endpoint](https://depthcommit.my.id/mcp) uses Streamable HTTP and a bearer token. The skill resource URI is `depthcommit://skills/depthcommit`.
+- [DepthCommit Telegram bot](https://t.me/DepthCommittest_bot) accepts `/start`. Support replies and alerts use the configured private chat.
+
+The operator can share hosted access details with reviewers directly. Use `.env.example` for local configuration. Leave provider and bot credentials blank to run the local demo without those integrations.
+
 To browse Sepolia data in the dashboard, run `npm run start:sepolia` and open `http://127.0.0.1:8787`. The deployment manifest supplies the public RPC and contract addresses. To try chat or alerts on your own instance, copy `.env.example` to `.env`, fill in the services you want, and run `node --env-file=.env script/sepolia-dashboard.js`. The AI helper needs an OpenAI-compatible endpoint, API key, and model. Telegram needs a bot token and chat ID. The webhook settings use an operator token and a signing secret. See the [integration guide](docs/integration-guide.md) for the API, worker, and environment settings.
 
 For an interactive AUTHORIZE review, start `npm run agent` and open `http://127.0.0.1:8790`. Connect a Sepolia browser wallet or select **Terminal wallet (Foundry)** and enter its public address. Choose an action and click **Prepare review**. Read the proposed transaction, then confirm in the agent app and sign in your wallet. The hosted agent and MCP endpoint use operator credentials. For an independent MCP setup, run `npm run mcp` over stdio. The MCP client needs form elicitation to review a transaction. Fetch the DepthCommit skill with `resources/read` and URI `depthcommit://skills/depthcommit`.
