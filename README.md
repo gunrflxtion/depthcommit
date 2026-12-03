@@ -46,9 +46,9 @@ depthcommit/
 └── pnpm-workspace.yaml            # Workspace package layout
 ```
 
-## Run the demo
+## Run DepthCommit locally
 
-For ETHGlobal reviewers, start here. Install Node.js 22 or newer and Foundry (`forge`, `anvil`, and `cast`). Then run this from the repository root:
+Install Node.js 22 or later and Foundry (`forge`, `anvil`, and `cast`). Start the local demo from the repository root:
 
 ```sh
 npm run demo
